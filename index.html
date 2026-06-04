@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mithilanchal Micro Benefit Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #F5C400;
+    --gold-light: #FFD94A;
+    --gold-pale: #FFF8D6;
+    --green-dark: #1B4D2E;
+    --green-mid: #2D6A4F;
+    --green-light: #52B788;
+    --green-pale: #D8F3DC;
+    --white: #FFFFFF;
+    --off-white: #FAFDF5;
+    --text-dark: #0D2B1A;
+    --text-mid: #2D4A35;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── TICKER ─── */
+  .ticker-wrap {
+    background: var(--green-dark);
+    color: var(--gold);
+    padding: 7px 0;
+    overflow: hidden;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .ticker-inner {
+    display: flex;
+    animation: ticker 28s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-inner span { padding: 0 60px; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(27,77,46,0.12);
+    border-bottom: 3px solid var(--gold);
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 32px;
+    gap: 20px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo img { height: 56px; width: auto; }
+  .nav-logo-text { line-height: 1.2; }
+  .nav-logo-text .org-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    display: block;
+  }
+  .nav-logo-text .org-tag {
+    font-size: 0.7rem;
+    color: var(--green-mid);
+    font-weight: 500;
+    font-style: italic;
+  }
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-mid);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover { background: var(--green-pale); color: var(--green-dark); }
+  .nav-links .active { color: var(--green-dark); background: var(--gold-pale); }
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--green-dark) !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    padding: 9px 20px !important;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(245,196,0,0.4) !important; }
+
+  /* hamburger */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 3px; background: var(--green-dark); border-radius: 2px; transition: 0.3s; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 90vh;
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 50%, #1a5c38 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-gold-orb {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(245,196,0,0.15) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    border-radius: 50%;
+  }
+  .hero-inner {
+    max-width: 1280px;
+    margin: auto;
+    padding: 60px 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-text { }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,196,0,0.15);
+    border: 1px solid rgba(245,196,0,0.4);
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-desc {
+    color: rgba(255,255,255,0.8);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 36px;
+    font-weight: 400;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--green-dark);
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 14px 32px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(245,196,0,0.35);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(245,196,0,0.5); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,0.5);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 14px 32px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .hero-logo-frame {
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(245,196,0,0.3);
+    border-radius: 24px;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .hero-logo-frame img { width: 260px; height: auto; }
+
+  /* ─── STATS ─── */
+  .stats-bar {
+    background: var(--gold);
+    padding: 28px 32px;
+  }
+  .stats-inner {
+    max-width: 1280px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--green-dark);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--green-mid);
+    font-weight: 600;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .stat-divider {
+    border-right: 1px solid rgba(27,77,46,0.2);
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 80px 32px; }
+  .section-inner { max-width: 1280px; margin: auto; }
+  .section-tag {
+    display: inline-block;
+    background: var(--green-pale);
+    color: var(--green-mid);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    color: var(--green-dark);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-title span { color: var(--gold); }
+  .section-desc {
+    color: var(--text-mid);
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 600px;
+  }
+  .divider {
+    width: 60px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 2px;
+    margin: 16px 0 32px;
+  }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    margin-top: 20px;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-bg {
+    background: linear-gradient(135deg, var(--green-pale), var(--gold-pale));
+    border-radius: 20px;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .about-img-bg img { width: 220px; }
+  .about-accent {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--gold);
+    color: var(--green-dark);
+    padding: 20px 28px;
+    border-radius: 16px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    box-shadow: 0 8px 24px rgba(245,196,0,0.4);
+    text-align: center;
+    line-height: 1.2;
+  }
+  .about-accent small { display: block; font-family: 'Nunito', sans-serif; font-size: 0.7rem; font-weight: 600; }
+  .about-points { margin-top: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .about-point {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .about-point-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--green-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .about-point-text strong { display: block; font-size: 0.95rem; color: var(--green-dark); margin-bottom: 2px; }
+  .about-point-text p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.6; }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--off-white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 32px 28px;
+    border: 1px solid rgba(27,77,46,0.08);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: 0.3s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(27,77,46,0.1); }
+  .service-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, var(--green-pale), var(--gold-pale));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+  }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--green-dark);
+    margin-bottom: 10px;
+  }
+  .service-card p {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+  .service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--green-mid);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-top: 16px;
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .service-link:hover { gap: 10px; color: var(--green-dark); }
+
+  /* ─── VISION/MISSION ─── */
+  #vision {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  #vision::before {
+    content: 'म';
+    font-family: 'Playfair Display', serif;
+    font-size: 400px;
+    color: rgba(255,255,255,0.03);
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .vision-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 48px;
+    position: relative;
+    z-index: 1;
+  }
+  .vm-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(245,196,0,0.25);
+    border-radius: 20px;
+    padding: 36px;
+    backdrop-filter: blur(6px);
+  }
+  .vm-card-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .vm-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+  .vm-card p {
+    color: rgba(255,255,255,0.75);
+    line-height: 1.8;
+    font-size: 0.95rem;
+  }
+  #vision .section-title { color: var(--white); }
+  #vision .section-desc { color: rgba(255,255,255,0.7); }
+
+  /* ─── IMPACT ─── */
+  #impact { background: var(--white); }
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .impact-card {
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    border-radius: 18px;
+    padding: 32px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .impact-card:hover { transform: scale(1.03); }
+  .impact-card::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 100px; height: 100px;
+    background: rgba(245,196,0,0.1);
+    border-radius: 50%;
+  }
+  .impact-card:nth-child(even) {
+    background: linear-gradient(135deg, var(--gold), #e6b200);
+  }
+  .impact-card:nth-child(even) .impact-num,
+  .impact-card:nth-child(even) .impact-label { color: var(--green-dark) !important; }
+  .impact-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+  }
+  .impact-label {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── NEWS ─── */
+  #news { background: var(--off-white); }
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .news-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(27,77,46,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .news-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(27,77,46,0.1); }
+  .news-thumb {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+  }
+  .news-thumb.g1 { background: linear-gradient(135deg, var(--green-pale), #b7e4c7); }
+  .news-thumb.g2 { background: linear-gradient(135deg, var(--gold-pale), #ffe066); }
+  .news-thumb.g3 { background: linear-gradient(135deg, #d8f3dc, var(--gold-pale)); }
+  .news-body { padding: 22px; }
+  .news-date { font-size: 0.75rem; color: var(--green-light); font-weight: 700; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .news-body h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--green-dark); margin-bottom: 8px; line-height: 1.4; }
+  .news-body p { font-size: 0.85rem; color: var(--text-mid); line-height: 1.6; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--green-dark); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+    margin-top: 40px;
+  }
+  #contact .section-title { color: var(--white); }
+  #contact .section-desc { color: rgba(255,255,255,0.7); }
+  #contact .divider { background: var(--gold); }
+  .contact-info { display: flex; flex-direction: column; gap: 24px; margin-top: 16px; }
+  .contact-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .contact-item-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(245,196,0,0.15);
+    border: 1px solid rgba(245,196,0,0.3);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .contact-item-text strong { display: block; color: var(--gold); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .contact-item-text p { color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; }
+  .contact-item-text a { color: var(--gold-light); text-decoration: none; }
+  .contact-item-text a:hover { text-decoration: underline; }
+
+  .contact-form { background: rgba(255,255,255,0.05); border: 1px solid rgba(245,196,0,0.2); border-radius: 20px; padding: 36px; }
+  .contact-form h3 { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.3rem; margin-bottom: 24px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; color: rgba(255,255,255,0.7); font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(245,196,0,0.2);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--green-dark); color: var(--white); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--green-dark);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.25s;
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,196,0,0.4); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0D2B1A;
+    padding: 60px 32px 24px;
+  }
+  .footer-inner {
+    max-width: 1280px;
+    margin: auto;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand img { height: 70px; margin-bottom: 16px; }
+  .footer-brand p { color: rgba(255,255,255,0.55); font-size: 0.88rem; line-height: 1.8; margin-bottom: 20px; }
+  .footer-socials { display: flex; gap: 10px; }
+  .social-btn {
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(245,196,0,0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .social-btn:hover { background: var(--gold); color: var(--green-dark); }
+  .footer-col h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1rem;
+    margin-bottom: 16px;
+    position: relative;
+    padding-bottom: 10px;
+  }
+  .footer-col h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 30px; height: 2px;
+    background: var(--gold);
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: 0.87rem;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .footer-col ul li a::before { content: '›'; color: var(--gold); font-size: 1rem; }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-bottom {
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-bottom p { color: rgba(255,255,255,0.35); font-size: 0.8rem; }
+  .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+  /* ─── FLOATING CTA ─── */
+  .float-cta {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+  }
+  .float-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--green-dark);
+    color: var(--white);
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    transition: all 0.25s;
+  }
+  .float-btn.phone { background: var(--gold); color: var(--green-dark); }
+  .float-btn:hover { transform: scale(1.05); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero-inner, .about-grid, .contact-grid, .vision-grid { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .services-grid, .news-grid { grid-template-columns: 1fr 1fr; }
+    .impact-grid { grid-template-columns: 1fr 1fr; }
+    .stats-inner { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 80px; left: 0; right: 0; background: var(--white); padding: 20px 32px; border-bottom: 2px solid var(--gold); box-shadow: 0 8px 24px rgba(0,0,0,0.1); z-index: 999; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 60px 20px; }
+    .services-grid, .news-grid, .impact-grid, .stats-inner { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span>🌱 Mithilanchal Micro Benefit Foundation — Empowering Lives Through Finance</span>
+    <span>📞 Helpline: 9507190555 | Address: Bhuidhara, Near National Public School, Samastipur - 848101</span>
+    <span>💰 Micro Loans for BPL Women | Group Finance | Livelihood Programmes | Savings Schemes</span>
+    <span>🌱 Mithilanchal Micro Benefit Foundation — Empowering Lives Through Finance</span>
+    <span>📞 Helpline: 9507190555 | Address: Bhuidhara, Near National Public School, Samastipur - 848101</span>
+    <span>💰 Micro Loans for BPL Women | Group Finance | Livelihood Programmes | Savings Schemes</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="logo.svg" alt="MMBF Logo" >
+      <div class="nav-logo-text">
+        <span class="org-name">Mithilanchal Micro<br>Benefit Foundation</span>
+        <span class="org-tag">Empowering Lives Through Finance</span>
+      </div>
+    </a>
+    <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="nav-cta">Apply for Loan</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-gold-orb"></div>
+  <div class="hero-inner">
+    <div class="hero-text fade-up">
+      <div class="hero-badge">Since 2019 · Samastipur, Bihar</div>
+      <h1 class="hero-title">
+        Financial <span>Empowerment</span><br>for Every<br>Individual 
+      </h1>
+      <p class="hero-desc">
+        Mithilanchal Micro Benefit Foundation provides sustainable microfinance solutions exclusively for Below Poverty Line individual priotising women having BPL Card in Samastipur and surrounding regions of Bihar, helping families build better futures.
+      </p>
+      <div class="hero-btns">
+        <a href="#services" class="btn-primary">Our Services</a>
+        <a href="#contact" class="btn-outline">Apply for Loan →</a>
+      </div>
+    </div>
+    <div class="hero-visual fade-up">
+      <div class="hero-logo-frame">
+        <img src="logo.svg" alt="MMBF Logo">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item stat-divider">
+      <span class="stat-num" data-target="15000">0</span>
+      <div class="stat-label">Active Members</div>
+    </div>
+    <div class="stat-item stat-divider">
+      <span class="stat-num" data-target="51">0</span>
+      <div class="stat-label">Villages Covered</div>
+    </div>
+    <div class="stat-item stat-divider">
+      <span class="stat-num" data-prefix="₹" data-target="42">0</span>
+      <div class="stat-label">Crore Disbursed</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="98.6">0</span>
+      <div class="stat-label">% Repayment Rate</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-up">
+        <div class="about-img-bg">
+          <img src="logo.svg" alt="MMBF Logo">
+        </div>
+        <div class="about-accent">
+          7+<br><small>Years of Service</small>
+        </div>
+      </div>
+      <div class="fade-up">
+        <span class="section-tag">Who We Are</span>
+        <h2 class="section-title">About <span>MMBF</span></h2>
+        <div class="divider"></div>
+        <p class="section-desc">
+          Mithilanchal Micro Benefit Foundation is a poverty-focused, community-driven microfinance institution headquartered in Samastipur, Bihar. We provide financial services exclusively to Below Poverty Line (BPL) women, enabling them to start businesses, educate their children, and achieve lasting prosperity. Since its establishment, Mithilanchal Micro Benefit Foundation has been dedicated to empowering low-income families by providing access to affordable financial services, promoting entrepreneurship, and creating opportunities for income generation. Through its community-centered approach, the Foundation strives to enhance the quality of life of its beneficiaries while fostering self-reliance and social development.
+        </p>
+        <div class="about-points">
+          <div class="about-point">
+            <div class="about-point-icon">🏛️</div>
+            <div class="about-point-text">
+              <strong>MCA Registered MFI</strong>
+              <p>Licensed and regulated microfinance institution operating under MCA guidelines with full compliance.</p>
+            </div>
+          </div>
+          <div class="about-point">
+            <div class="about-point-icon">🤝</div>
+            <div class="about-point-text">
+              <strong>Group-Based Lending Model</strong>
+              <p>Self-Help Groups and Joint Liability Groups ensure peer support, mutual accountability and social upliftment.</p>
+            </div>
+          </div>
+          <div class="about-point">
+            <div class="about-point-icon">📍</div>
+            <div class="about-point-text">
+              <strong>Rooted in Mithilanchal</strong>
+              <p>Deep local knowledge of Samastipur, Darbhanga, Muzaffarpur and surrounding Mithila region.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="fade-up" style="text-align:center">
+      <span class="section-tag">What We Offer</span>
+      <h2 class="section-title">Our <span>Services</span></h2>
+      <div class="divider" style="margin:16px auto 0"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon">💸</div>
+        <h3>Income Generation Loans</h3>
+        <p>Affordable micro-loans for BPL women entrepreneurs to start or expand small businesses — dairy, tailoring, vegetable vending, and more.</p>
+        <a href="#contact" class="service-link">Apply Now →</a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🏠</div>
+        <h3>Housing Finance</h3>
+        <p>Low-interest loans for home improvement, sanitation, and infrastructure to help families live with dignity and safety.</p>
+        <a href="#contact" class="service-link">Learn More →</a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">📚</div>
+        <h3>Education Loans</h3>
+        <p>Financing children's education so no family has to choose between food and their child's future schooling needs.</p>
+        <a href="#contact" class="service-link">Learn More →</a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🐄</div>
+        <h3>Livelihood Programmes</h3>
+        <p>Asset-creation loans for livestock, agriculture tools, and equipment — empowering rural livelihoods sustainably.</p>
+        <a href="#contact" class="service-link">Learn More →</a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🏦</div>
+        <h3>Individual Business Loan</h3>
+        <p>Our Individual Business Loan empowers women entrepreneurs in rural and semi-urban areas by providing financial support to expand businesses, invest in inventory, and upgrade infrastructure. It encourages a shift from group lending to individual lending, enabling access to higher loan amounts from a single institution. This loan fosters entrepreneurial growth, income stability, and socio-economic advancement in underserved communities.</p>
+        <a href="#contact" class="service-link">Learn More →</a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🛡️</div>
+        <h3>Loan Insurance</h3>
+        <p>Loan for the micro-insurance products designed for the needs and budgets of low-income rural households.</p>
+        <a href="#contact" class="service-link">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION, MISSION & OBJECTIVES -->
+<section id="vision">
+  <div class="section-inner">
+    <div class="fade-up">
+      <span class="section-tag" style="background:rgba(245,196,0,0.15);color:var(--gold)">Our Purpose</span>
+      <h2 class="section-title">Vision,  <span>Mission & Objectives</span></h2>
+      <div class="divider"></div>
+      <p class="section-desc">
+        Every decision we make is guided by a single purpose — to see every client lift themselves and their family out of poverty permanently.
+      </p>
+    </div>
+    <div class="vision-grid">
+      <div class="vm-card fade-up">
+        <div class="vm-card-label">🔭 Vision</div>
+        <h3>A Poverty-Free Mithilanchal</h3>
+        <p>Our vision is that all our clients use MMBF to lift themselves and their families permanently out of poverty — with healthy children attending school, access to clean water, and dignified livelihoods for every household we serve.</p>
+      </div>
+      <div class="vm-card fade-up">
+        <div class="vm-card-label">🎯 Mission</div>
+        <h3>Honest, Timely & Efficient Finance</h3>
+        <p>To identify BPL women in rural areas of the Mithilanchal region and provide financial and credit-plus services in a transparent, timely, and efficient manner — measuring our success by the lasting social impact we create.</p>
+      </div>
+
+      <div class="vm-card fade-up">
+        <div class="vm-card-label">🎯 Objectives</div>
+        <h3>Core Objectives of MMBF</h3>
+        <p> 
+          ● Support innovative ideas and help entrepreneurs turn them into successful ventures.
+Provide incubation, mentoring, and guidance for early-stage startups.<br><br>
+          ● Identify and promote technologies with strong social and commercial potential.
+Encourage innovation-driven enterprises for sustainable growth.<br><br>
+          ● Build an ecosystem that fosters entrepreneurship and knowledge-based businesses.
+Create social and economic value through successful community ventures.<br><br>
+          ● Provide training, education, and research support to aspiring entrepreneurs.
+Enhance skills in technology, management, agriculture, healthcare, and other sectors.<br><br>
+          ● Assist entrepreneurs in accessing funding, investments, and financial resources.
+Provide technical, managerial, and human resource development support.<br><br>
+          ● Empower low-income families through microfinance and livelihood opportunities.
+Provide affordable credit to individuals and self-help groups for socio-economic development.<br><br>
+          ● Promote inclusive growth, self-reliance, and community welfare initiatives.
+Undertake lawful activities that advance the Foundation's mission and objectives.
+          </p>
+      </div>
+
+      <div class="vm-card fade-up">
+        <div class="vm-card-label">💡 Values & 🤲 Commitment</div>
+        <h3>Integrity · Inclusion · Impact</h3>
+        <p>We believe in transparent operations, zero tolerance for over-indebtedness, treating every client with respect, and ensuring that finance serves as a bridge to opportunity — not a burden.</p><br><br>
+        <h3>Client Protection First</h3>
+        <p>At Mithilanchal Micro Benefit Foundation (MMBF), the well-being of our members is at the heart of everything we do. We are committed to responsible and transparent financial practices that protect the interests of every borrower. Our approach emphasizes fair treatment, ethical lending, clear communication, and affordable financial services to ensure that members make informed decisions.
+          <br><br>
+          We strive to provide financial support that creates meaningful and lasting improvements in the lives of individuals, families, and communities. Through responsible lending, member-focused services, and a commitment to social impact, MMBF works to promote financial inclusion, economic empowerment, and sustainable development for underserved populations.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="section-inner">
+    <div class="fade-up" style="text-align:center">
+      <span class="section-tag">Real Change</span>
+      <h2 class="section-title">Our <span>Impact</span> in Numbers</h2>
+      <div class="divider" style="margin:16px auto 0"></div>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card fade-up">
+        <span class="impact-num">15,000+</span>
+        <div class="impact-label">Active Borrowers</div>
+      </div>
+      <div class="impact-card fade-up">
+        <span class="impact-num">51+</span>
+        <div class="impact-label">Villages Served</div>
+      </div>
+      <div class="impact-card fade-up">
+        <span class="impact-num">₹42 Cr</span>
+        <div class="impact-label">Total Disbursed</div>
+      </div>
+      <div class="impact-card fade-up">
+        <span class="impact-num">98.6%</span>
+        <div class="impact-label">Repayment Rate</div>
+      </div>
+    </div>
+    <!-- Testimonial -->
+    <div class="fade-up" style="margin-top:48px; background:var(--green-pale); border-radius:20px; padding:40px; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;">
+      <div>
+        <span class="section-tag">Success Stories</span>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--green-dark); margin:12px 0;">
+          "MMBF gave me the courage and capital to dream bigger."
+        </h3>
+        <p style="color:var(--text-mid); line-height:1.8; font-size:0.95rem;">With a ₹25,000 loan from MMBF, I started my own dairy business. Today, I earn more than my husband and my three children all attend school. MMBF changed everything for my family.</p>
+        <p style="margin-top:16px; font-weight:700; color:var(--green-mid); font-size:0.9rem;">— Sunita Devi, Samastipur · Member since 2018</p>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div style="background:var(--white); border-radius:14px; padding:20px; text-align:center; border:1px solid rgba(27,77,46,0.1);">
+          <span style="font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; color:var(--green-dark); display:block;">67%</span>
+          <p style="font-size:0.8rem; color:var(--text-mid); margin-top:4px;">Clients above poverty line after 3 years</p>
+        </div>
+        <div style="background:var(--gold-pale); border-radius:14px; padding:20px; text-align:center; border:1px solid rgba(245,196,0,0.3);">
+          <span style="font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; color:var(--green-dark); display:block;">94%</span>
+          <p style="font-size:0.8rem; color:var(--text-mid); margin-top:4px;">Children of members enrolled in school</p>
+        </div>
+        <div style="background:var(--gold-pale); border-radius:14px; padding:20px; text-align:center; border:1px solid rgba(245,196,0,0.3);">
+          <span style="font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; color:var(--green-dark); display:block;">3x</span>
+          <p style="font-size:0.8rem; color:var(--text-mid); margin-top:4px;">Average income growth after 2 loan cycles</p>
+        </div>
+        <div style="background:var(--white); border-radius:14px; padding:20px; text-align:center; border:1px solid rgba(27,77,46,0.1);">
+          <span style="font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; color:var(--green-dark); display:block;">100%</span>
+          <p style="font-size:0.8rem; color:var(--text-mid); margin-top:4px;">Women-focused lending portfolio</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="section-inner">
+    <div class="fade-up">
+      <span class="section-tag">Updates</span>
+      <h2 class="section-title">Latest <span>News</span> & Events</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="news-grid">
+      <div class="news-card fade-up">
+        <div class="news-thumb g1">🌱</div>
+        <div class="news-body">
+          <div class="news-date">May 2025</div>
+          <h4>MMBF Expands Coverage to 20 New Villages in Samastipur District</h4>
+          <p>Foundation reaches new milestone, extending financial services to underserved pockets of rural Mithilanchal region.</p>
+        </div>
+      </div>
+      <div class="news-card fade-up">
+        <div class="news-thumb g2">🏆</div>
+        <div class="news-body">
+          <div class="news-date">March 2025</div>
+          <h4>Annual Loan Mela Held in Bhuidhara: 500 Women Benefitted</h4>
+          <p>The foundation organised a special loan disbursement camp serving first-time borrowers with on-spot approvals.</p>
+        </div>
+      </div>
+      <div class="news-card fade-up">
+        <div class="news-thumb g3">📢</div>
+        <div class="news-body">
+          <div class="news-date">January 2025</div>
+          <h4>Financial Literacy Workshop Conducted for 300 SHG Members</h4>
+          <p>Free financial literacy training sessions empowered Self-Help Group members with budgeting and savings skills.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="fade-up">
+      <span class="section-tag" style="background:rgba(245,196,0,0.15);color:var(--gold)">Get in Touch</span>
+      <h2 class="section-title">Contact <span>Us</span></h2>
+      <div class="divider"></div>
+      <p class="section-desc">Reach out for loan enquiries, membership, or to learn more about our programmes. We are here to help.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div class="contact-item-text">
+              <strong>Corporate Office Address</strong>
+              <p>MITHILANCHAL MICRO BENEFIT FOUNDATION<br>Bhuidhara, Near National Public School,<br>Samastipur, Bihar — 848101</p>
+              <br>
+              <strong>Registered Head Office Address</strong>
+              <p>MITHILANCHAL MICRO BENEFIT FOUNDATION<br>C/O RANJANA KUMARI, MUSHAPUR,<br>Samastipur, Bihar — 848101</p>
+
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div class="contact-item-text">
+              <strong>Mobile / Helpline</strong>
+              <p><a href="tel:9507190555">+91 9507190555</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div class="contact-item-text">
+              <strong>Office Hours</strong>
+              <p>Monday – Saturday: 9:00 AM – 5:00 PM<br>Sunday: Closed</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div class="contact-item-text">
+              <strong>Email</strong>
+              <p><a href="mailto:info@mmbf.in">info@mmbf.in</a></p>
+            </div>
+          </div>
+        </div>
+        <!-- Map placeholder -->
+        <div style="margin-top:28px; background:rgba(255,255,255,0.05); border:1px solid rgba(245,196,0,0.2); border-radius:16px; height:180px; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.4); font-size:0.9rem;">
+          📍 MITHILANCHAL MICRO BENEFIT FOUNDATION<br>Bhuidhara, Samastipur<br> Bihar 848101
+        </div>
+      </div>
+      <div class="contact-form fade-up">
+        <h3>Loan Enquiry Form</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="tel" placeholder="10-digit number">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="text" placeholder="Your Email Address">
+        </div>
+        <div class="form-group">
+          <label>Village / Block</label>
+          <input type="text" placeholder="Your village and block name">
+        </div>
+        <div class="form-group">
+          <label>Loan Type</label>
+          <select>
+            <option>Select loan type</option>
+            <option>Income Generation Loan</option>
+            <option>Housing Finance</option>
+            <option>Education Loan</option>
+            <option>Livelihood / Livestock Loan</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Loan Amount Required</label>
+          <input type="text" placeholder="e.g. ₹25,000">
+        </div>
+        <div class="form-group">
+          <label>Message (Optional)</label>
+          <textarea placeholder="Tell us about your need..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm(this)">Submit Enquiry 🌱</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="logo.svg" alt="MMBF Logo" >
+        <p>Mithilanchal Micro Benefit Foundation is dedicated to empowering BPL women in Samastipur and Mithilanchal region through responsible, affordable microfinance.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">f</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">tw</a>
+          <a href="#" class="social-btn">yt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#impact">Impact</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Income Generation</a></li>
+          <li><a href="#services">Housing Finance</a></li>
+          <li><a href="#services">Education Loans</a></li>
+          <li><a href="#services">Livelihood Loans</a></li>
+          <li><a href="#services">Micro Insurance</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">Bhuidhara, Samastipur</a></li>
+          <li><a href="tel:9507190555">9507190555</a></li>
+          <li><a href="mailto:info@mmbf.in">info@mmbf.in</a></li>
+          <li><a href="#">Bihar — 848101</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Mithilanchal Micro Benefit Foundation. All rights reserved.</p>
+      <p>Designed with 💛 | <a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="float-cta">
+  <a href="tel:9507190555" class="float-btn phone">📞 Call Us</a>
+  <a href="#contact" class="float-btn">Apply Now</a>
+</div>
+
+<script>
+  // Hamburger
+  function toggleMenu() {
+    const nav = document.getElementById('navLinks');
+    nav.classList.toggle('open');
+  }
+
+  // Smooth close on link click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Fade-up on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Counter animation
+  function animateCounter(el) {
+  const target = parseFloat(el.getAttribute('data-target'));
+  const prefix = el.getAttribute('data-prefix') || '';
+
+  let start = 0;
+  const duration = 1800;
+  const step = target / (duration / 16);
+
+  const timer = setInterval(() => {
+    start += step;
+
+    if (start >= target) {
+      start = target;
+      clearInterval(timer);
+    }
+
+    if (target % 1 !== 0) {
+      el.textContent = prefix + start.toFixed(1);
+    } else {
+      el.textContent = prefix + Math.floor(start).toLocaleString('en-IN');
+    }
+  }, 16);
+}
+
+  // This is an old code commented out because of the decimal is not printed in the output
+  // function animateCounter(el) {
+  //   const target = parseInt(el.getAttribute('data-target'));
+  //   const prefix = el.getAttribute('data-prefix') || '';
+  //   const suffix = el.textContent.includes('%') ? '%' : (target >= 1000 ? '+' : '');
+  //   let start = 0;
+  //   const duration = 1800;
+  //   const step = target / (duration / 16);
+  //   const timer = setInterval(() => {
+  //     start += step;
+  //     if (start >= target) {
+  //       start = target;
+  //       clearInterval(timer);
+  //     }
+  //     el.textContent = prefix + Math.floor(start).toLocaleString('en-IN') + suffix;
+  //   }, 16);
+  // }
+
+  const statObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && e.target.getAttribute('data-target')) {
+        animateCounter(e.target);
+        statObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-target]').forEach(el => statObserver.observe(el));
+
+  // Form submit
+  function submitForm(btn) {
+    btn.textContent = '✅ Enquiry Submitted!';
+    btn.style.background = 'var(--green-light)';
+    btn.style.color = 'white';
+    setTimeout(() => {
+      btn.textContent = 'Submit Enquiry 🌱';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 3000);
+  }
+
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
